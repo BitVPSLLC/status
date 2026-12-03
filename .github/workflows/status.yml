@@ -1,0 +1,65 @@
+name: Status
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['incidents/**', 'src/**', 'components.json', 'CNAME']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: status
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run checks
+        if: github.event_name != 'push'
+        env:
+          STATUS_SOURCES: ${{ secrets.STATUS_SOURCES }}
+        run: node src/check.mjs
+
+      - name: Build page
+        id: build
+        run: |
+          node src/build.mjs
+          if [ "$(cat site/.hash)" != "$(cat data/deployed.hash 2>/dev/null)" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            cp site/.hash data/deployed.hash
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+          rm site/.hash
+
+      - name: Save data
+        run: |
+          git config user.name "BitVPS"
+          git config user.email "6835055+BitVPS@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Status data $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull -q --rebase -X theirs && git push -q
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.build.outputs.deploy == 'true'
+        with:
+          path: site
+
+      - uses: actions/deploy-pages@v4
+        if: steps.build.outputs.deploy == 'true'

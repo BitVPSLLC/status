@@ -1,0 +1,46 @@
+{
+  "locations": [
+    {
+      "id": "germany",
+      "name": "Germany",
+      "sub": "Nuremberg, Falkenstein"
+    },
+    {
+      "id": "finland",
+      "name": "Finland",
+      "sub": "Helsinki"
+    },
+    {
+      "id": "us-east",
+      "name": "US East",
+      "sub": "Ashburn, Virginia"
+    },
+    {
+      "id": "us-west",
+      "name": "US West",
+      "sub": "Hillsboro, Oregon"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "sub": "Singapore"
+    },
+    {
+      "id": "windows-eu",
+      "name": "Windows Europe",
+      "sub": "Paris, Marseille"
+    },
+    {
+      "id": "windows-us",
+      "name": "Windows US",
+      "sub": "New York, Edison"
+    }
+  ],
+  "platform": [
+    {
+      "id": "panel",
+      "name": "Website and control panel",
+      "sub": "bitvps.com, accounts, orders, server controls"
+    }
+  ]
+}

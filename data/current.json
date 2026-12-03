@@ -1,0 +1,43 @@
+{
+ "status": {
+  "us-east": "up",
+  "germany": "up",
+  "us-west": "up",
+  "windows-eu": "up",
+  "windows-us": "up",
+  "finland": "up",
+  "panel": "up",
+  "singapore": "up"
+ },
+ "since": {
+  "us-east": "2026-12-03T21:55:27.689Z",
+  "windows-eu": "2026-12-03T21:55:27.689Z",
+  "windows-us": "2026-12-03T21:55:27.689Z",
+  "panel": "2026-12-03T21:55:27.689Z",
+  "us-west": "2026-12-03T21:55:27.689Z",
+  "website": "2026-12-03T22:07:35.515Z",
+  "germany": "2026-12-03T21:55:27.689Z",
+  "finland": "2026-12-03T21:55:27.689Z",
+  "singapore": "2026-12-03T21:55:27.689Z"
+ },
+ "notices": [
+  {
+   "loc": "germany",
+   "kind": "fault",
+   "start": "2026-11-25T16:04:12.000Z",
+   "end": null
+  },
+  {
+   "loc": "germany",
+   "kind": "maintenance",
+   "start": "2026-12-09T12:00:00.000Z",
+   "end": "2026-12-09T13:00:00.000Z"
+  },
+  {
+   "loc": "germany",
+   "kind": "maintenance",
+   "start": "2026-12-09T13:00:00.000Z",
+   "end": "2026-12-09T14:00:00.000Z"
+  }
+ ]
+}
