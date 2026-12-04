@@ -4,9 +4,9 @@
   "germany": "up",
   "us-west": "up",
   "finland": "up",
-  "panel": "up",
   "windows-eu": "up",
   "windows-us": "up",
+  "panel": "up",
   "singapore": "up"
  },
  "since": {
@@ -26,6 +26,18 @@
    "kind": "fault",
    "start": "2026-11-25T16:04:12.000Z",
    "end": null
+  },
+  {
+   "loc": "germany",
+   "kind": "maintenance",
+   "start": "2026-12-08T09:30:00.000Z",
+   "end": "2026-12-08T10:00:00.000Z"
+  },
+  {
+   "loc": "germany",
+   "kind": "maintenance",
+   "start": "2026-12-08T10:30:00.000Z",
+   "end": "2026-12-08T11:00:00.000Z"
   },
   {
    "loc": "germany",
