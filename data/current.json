@@ -1,13 +1,13 @@
 {
  "status": {
-  "us-east": "up",
   "panel": "up",
-  "germany": "up",
+  "us-east": "up",
   "us-west": "up",
+  "germany": "up",
   "finland": "up",
+  "singapore": "up",
   "windows-eu": "up",
-  "windows-us": "up",
-  "singapore": "up"
+  "windows-us": "up"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
