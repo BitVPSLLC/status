@@ -7,6 +7,7 @@
 // {
 //   "platform": [{ "id": "website", "url": "https://…", "expect": "optional text" }],
 //   "probes":   { "<locationId>": ["http://…", "http://…"] },
+//   "reports":  { "<locationId>": "https://…" },   answers {"up": true|false}
 //   "feed":     { "url": "https://…/feed.atom", "map": { "CODE": "<locationId>" } },
 //   "groups":   { "url": "https://…/status/", "map": { "Group name": "<locationId>" } }
 // }
@@ -69,6 +70,15 @@ for (const p of SRC.platform || []) {
 }
 for (const [loc, urls] of Object.entries(SRC.probes || {})) {
   tasks.push(Promise.all(urls.map((u) => up(u))).then((vs) => { status[loc] = combine(vs) }))
+}
+// Locations that cannot be probed from here: something else watches them and
+// answers up or down. No answer means unknown, not down.
+for (const [loc, url] of Object.entries(SRC.reports || {})) {
+  tasks.push(get(url).then((r) => {
+    let v = null
+    try { if (r.ok && !r.challenged) v = JSON.parse(r.body).up } catch {}
+    status[loc] = combine([typeof v === 'boolean' ? v : null])
+  }))
 }
 
 // Group status: read each group's name and state from the page.

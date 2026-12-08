@@ -78,12 +78,13 @@ const LABEL = {
 const COL = { ok: '#16a34a', partial: '#f59e0b', down: '#dc2626', maint: '#2563eb', none: '#e2e8f0' }
 const todayKey = now.toISOString().slice(0, 10)
 function bars(id) {
+  const first = byId[id]?.since || hist.start
   const out = []
   let tracked = 0, lost = 0
   for (let i = 89; i >= 0; i--) {
     const key = new Date(now.getTime() - i * 864e5).toISOString().slice(0, 10)
     const label = d8(key + 'T12:00:00Z').replace(/, \d{4}$/, '')
-    if (key < hist.start) { out.push({ c: COL.none, t: `${label}: no data yet` }); continue }
+    if (key < first) { out.push({ c: COL.none, t: `${label}: no data yet` }); continue }
     const d = hist.days[key]?.[id] || { down: 0, partial: 0 }
     const mins = key === todayKey ? now.getUTCHours() * 60 + now.getUTCMinutes() : 1440
     tracked += mins
