@@ -11,7 +11,7 @@ const C = JSON.parse(fs.readFileSync('components.json', 'utf8'))
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return d } }
 const cur = readJson('data/current.json', { status: {}, since: {}, notices: [] })
 const hist = readJson('data/history.json', { start: new Date().toISOString().slice(0, 10), days: {} })
-const all = [...C.locations, ...C.platform]
+const all = C.locations
 const byId = Object.fromEntries(all.map((c) => [c.id, c]))
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -217,9 +217,8 @@ ${openHtml}
 ${notices.length ? `<section class="block"><h2>Notices</h2>${notices.map((n) => `<div class="notice">${n}</div>`).join('')}</section>` : ''}
 ${upcomingHtml}
 <section class="block"><div class="block-head"><h2>Server locations</h2><span class="muted">Uptime over the last 90 days</span></div>
-<div class="panel">${C.locations.map(row).join('')}</div></section>
-<section class="block"><h2>Platform</h2><div class="panel">${C.platform.map(row).join('')}</div>${legend}
-<p class="muted" style="margin:0">Uptime counts time a location or service was down; partial outages count as half.</p></section>
+<div class="panel">${C.locations.map(row).join('')}</div>${legend}
+<p class="muted" style="margin:0">Uptime counts time a location was down; partial outages count as half.</p></section>
 <section class="block"><h2>Past incidents</h2>${recent.length ? recent.map(incidentCard).join('') : '<p class="muted" style="margin:0">No incidents in the last 90 days.</p>'}
 <a href="history.html" style="font-size:14px">Full incident history</a></section>`)
 

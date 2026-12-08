@@ -41,12 +41,5 @@
       "name": "Windows US",
       "sub": "New York, Edison"
     }
-  ],
-  "platform": [
-    {
-      "id": "panel",
-      "name": "Website and control panel",
-      "sub": "bitvps.com, accounts, orders, server controls"
-    }
   ]
 }

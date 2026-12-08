@@ -5,7 +5,6 @@
 // What to check comes from the STATUS_SOURCES secret (JSON), so this public
 // repo names no suppliers. Shape:
 // {
-//   "platform": [{ "id": "website", "url": "https://…", "expect": "optional text" }],
 //   "probes":   { "<locationId>": ["http://…", "http://…"] },
 //   "reports":  { "<locationId>": "https://…" },   answers {"up": true|false}
 //   "feed":     { "url": "https://…/feed.atom", "map": { "CODE": "<locationId>" } },
@@ -23,7 +22,7 @@ const raw = process.env.STATUS_SOURCES
 if (!raw) { console.error('STATUS_SOURCES is not set'); process.exit(1) }
 const SRC = JSON.parse(raw)
 const components = JSON.parse(fs.readFileSync('components.json', 'utf8'))
-const names = Object.fromEntries([...components.locations, ...components.platform].map((c) => [c.id, c.name]))
+const names = Object.fromEntries(components.locations.map((c) => [c.id, c.name]))
 
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return d } }
 const writeJsonIfChanged = (f, v) => {
@@ -65,9 +64,6 @@ const combine = (vals) => {
 const status = {}
 const tasks = []
 
-for (const p of SRC.platform || []) {
-  tasks.push(up(p.url, { expect: p.expect }).then((v) => { status[p.id] = combine([v]) }))
-}
 for (const [loc, urls] of Object.entries(SRC.probes || {})) {
   tasks.push(Promise.all(urls.map((u) => up(u))).then((vs) => { status[loc] = combine(vs) }))
 }
