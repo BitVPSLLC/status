@@ -74,10 +74,10 @@ const LABEL = {
   maintenance: ['Maintenance', '#1d4ed8'], unknown: ['No data yet', '#64748b'],
 }
 
-// ---- 30-day bars -------------------------------------------------------------
+// ---- 90-day bars -------------------------------------------------------------
 const COL = { ok: '#16a34a', partial: '#f59e0b', down: '#dc2626', maint: '#2563eb', none: '#e2e8f0' }
 const todayKey = now.toISOString().slice(0, 10)
-const DAYS = 30
+const DAYS = 90
 function bars(id) {
   const first = byId[id]?.since || hist.start
   const out = []
