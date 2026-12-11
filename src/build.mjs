@@ -74,14 +74,15 @@ const LABEL = {
   maintenance: ['Maintenance', '#1d4ed8'], unknown: ['No data yet', '#64748b'],
 }
 
-// ---- 90-day bars -------------------------------------------------------------
+// ---- 30-day bars -------------------------------------------------------------
 const COL = { ok: '#16a34a', partial: '#f59e0b', down: '#dc2626', maint: '#2563eb', none: '#e2e8f0' }
 const todayKey = now.toISOString().slice(0, 10)
+const DAYS = 30
 function bars(id) {
   const first = byId[id]?.since || hist.start
   const out = []
   let tracked = 0, lost = 0
-  for (let i = 89; i >= 0; i--) {
+  for (let i = DAYS - 1; i >= 0; i--) {
     const key = new Date(now.getTime() - i * 864e5).toISOString().slice(0, 10)
     const label = d8(key + 'T12:00:00Z').replace(/, \d{4}$/, '')
     if (key < first) { out.push({ c: COL.none, t: `${label}: no data yet` }); continue }
@@ -122,7 +123,7 @@ const row = (c) => {
   return `<div class="row">
   <div class="row-head"><div class="row-name"><span class="name">${esc(c.name)}</span><span class="sub">${esc(c.sub)}</span></div><span class="state" style="color:${color}">${label}</span></div>
   <div class="bars">${b.bars.map((x) => `<span title="${esc(x.t)}" style="background:${x.c}"></span>`).join('')}</div>
-  <div class="row-foot"><span>90 days ago</span><span class="mono">${esc(b.uptime)}</span><span>Today</span></div>
+  <div class="row-foot"><span>${DAYS} days ago</span><span class="mono">${esc(b.uptime)}</span><span>Today</span></div>
 </div>`
 }
 const notices = (cur.notices || []).map((n) => {
@@ -208,7 +209,7 @@ ${body}
 `
 
 const legend = `<div class="legend"><span><i style="background:${COL.ok}"></i>No problems</span><span><i style="background:${COL.partial}"></i>Partial outage</span><span><i style="background:${COL.down}"></i>Major outage</span><span><i style="background:${COL.maint}"></i>Planned maintenance</span><span><i style="background:${COL.none}"></i>No data</span></div>`
-const recent = past.filter((i) => Date.parse(i.started) > now - 90 * 864e5).slice(0, 5)
+const recent = past.filter((i) => Date.parse(i.started) > now - DAYS * 864e5).slice(0, 5)
 
 const index = page(worst === 'up' ? 'BitVPS status' : `BitVPS status: ${banner.title.toLowerCase()}`, `
 <section class="banner" style="background:${banner.bg};color:${banner.fg}">
@@ -218,10 +219,10 @@ const index = page(worst === 'up' ? 'BitVPS status' : `BitVPS status: ${banner.t
 ${openHtml}
 ${notices.length ? `<section class="block"><h2>Notices</h2>${notices.map((n) => `<div class="notice">${n}</div>`).join('')}</section>` : ''}
 ${upcomingHtml}
-<section class="block"><div class="block-head"><h2>Server locations</h2><span class="muted">Uptime over the last 90 days</span></div>
+<section class="block"><div class="block-head"><h2>Server locations</h2><span class="muted">Uptime over the last ${DAYS} days</span></div>
 <div class="panel">${C.locations.map(row).join('')}</div>${legend}
-<p class="muted" style="margin:0">Uptime counts time a location was down; partial outages count as half.${hist.checks_start ? ` Our own checks started on ${esc(d8(hist.checks_start + 'T12:00:00Z'))}. Earlier days come from the incident reports our data centres published, and grey days are ones with no report available or before we offered the location.` : ''}</p></section>
-<section class="block"><h2>Past incidents</h2>${recent.length ? recent.map(incidentCard).join('') : '<p class="muted" style="margin:0">No incidents in the last 90 days.</p>'}
+<p class="muted" style="margin:0">Uptime counts time a location was down; partial outages count as half.${hist.checks_start ? ` Our own checks started on ${esc(d8(hist.checks_start + 'T12:00:00Z'))}. Earlier days come from the incident reports our data centres published.` : ''}</p></section>
+<section class="block"><h2>Past incidents</h2>${recent.length ? recent.map(incidentCard).join('') : `<p class="muted" style="margin:0">No incidents in the last ${DAYS} days.</p>`}
 <a href="history.html" style="font-size:14px">Full incident history</a></section>`)
 
 const history = page('BitVPS status: incident history', `
