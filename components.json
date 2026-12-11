@@ -34,12 +34,14 @@
     {
       "id": "windows-eu",
       "name": "Windows Europe",
-      "sub": "Paris, Marseille"
+      "sub": "Paris, Marseille",
+      "since": "2026-11-06"
     },
     {
       "id": "windows-us",
       "name": "Windows US",
-      "sub": "New York, Edison"
+      "sub": "New York, Edison",
+      "since": "2026-11-02"
     }
   ]
 }

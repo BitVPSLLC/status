@@ -86,14 +86,16 @@ function bars(id) {
     const label = d8(key + 'T12:00:00Z').replace(/, \d{4}$/, '')
     if (key < first) { out.push({ c: COL.none, t: `${label}: no data yet` }); continue }
     const d = hist.days[key]?.[id] || { down: 0, partial: 0 }
+    if (d.nodata) { out.push({ c: COL.none, t: `${label}: no record` }); continue }
+    const reported = hist.checks_start && key < hist.checks_start ? ' (data centre reports)' : ''
     const mins = key === todayKey ? now.getUTCHours() * 60 + now.getUTCMinutes() : 1440
     tracked += mins
     lost += d.down + d.partial / 2
     const maint = incidents.some((x) => x.impact === 'maintenance' && x.affected.includes(id) && x.started.slice(0, 10) <= key && (x.resolved || x.scheduledEnd || x.started).slice(0, 10) >= key)
-    if (d.down >= 30) out.push({ c: COL.down, t: `${label}: ${d.down} min down` })
-    else if (d.down || d.partial) out.push({ c: COL.partial, t: `${label}: ${d.down ? `${d.down} min down` : ''}${d.down && d.partial ? ', ' : ''}${d.partial ? `${d.partial} min partial outage` : ''}` })
+    if (d.down >= 30) out.push({ c: COL.down, t: `${label}: ${d.down} min down${reported}` })
+    else if (d.down || d.partial) out.push({ c: COL.partial, t: `${label}: ${d.down ? `${d.down} min down` : ''}${d.down && d.partial ? ', ' : ''}${d.partial ? `${d.partial} min partial outage` : ''}${reported}` })
     else if (maint) out.push({ c: COL.maint, t: `${label}: planned maintenance` })
-    else out.push({ c: COL.ok, t: `${label}: no problems` })
+    else out.push({ c: COL.ok, t: `${label}: no problems${reported}` })
   }
   const uptime = tracked ? (100 * (1 - lost / tracked)) : null
   return { bars: out, uptime: uptime === null ? 'No data yet' : `${uptime >= 99.9995 ? '100.000' : uptime.toFixed(3)}% uptime` }
@@ -205,7 +207,7 @@ ${body}
 </html>
 `
 
-const legend = `<div class="legend"><span><i style="background:${COL.ok}"></i>No problems</span><span><i style="background:${COL.partial}"></i>Partial outage</span><span><i style="background:${COL.down}"></i>Major outage</span><span><i style="background:${COL.maint}"></i>Planned maintenance</span><span><i style="background:${COL.none}"></i>No data yet</span></div>`
+const legend = `<div class="legend"><span><i style="background:${COL.ok}"></i>No problems</span><span><i style="background:${COL.partial}"></i>Partial outage</span><span><i style="background:${COL.down}"></i>Major outage</span><span><i style="background:${COL.maint}"></i>Planned maintenance</span><span><i style="background:${COL.none}"></i>No data</span></div>`
 const recent = past.filter((i) => Date.parse(i.started) > now - 90 * 864e5).slice(0, 5)
 
 const index = page(worst === 'up' ? 'BitVPS status' : `BitVPS status: ${banner.title.toLowerCase()}`, `
@@ -218,7 +220,7 @@ ${notices.length ? `<section class="block"><h2>Notices</h2>${notices.map((n) => 
 ${upcomingHtml}
 <section class="block"><div class="block-head"><h2>Server locations</h2><span class="muted">Uptime over the last 90 days</span></div>
 <div class="panel">${C.locations.map(row).join('')}</div>${legend}
-<p class="muted" style="margin:0">Uptime counts time a location was down; partial outages count as half.</p></section>
+<p class="muted" style="margin:0">Uptime counts time a location was down; partial outages count as half.${hist.checks_start ? ` Our own checks started on ${esc(d8(hist.checks_start + 'T12:00:00Z'))}. Earlier days come from the incident reports our data centres published, and grey days are ones with no report available or before we offered the location.` : ''}</p></section>
 <section class="block"><h2>Past incidents</h2>${recent.length ? recent.map(incidentCard).join('') : '<p class="muted" style="margin:0">No incidents in the last 90 days.</p>'}
 <a href="history.html" style="font-size:14px">Full incident history</a></section>`)
 
