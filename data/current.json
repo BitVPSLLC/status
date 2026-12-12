@@ -2,8 +2,8 @@
  "status": {
   "us-east": "up",
   "germany": "up",
-  "finland": "up",
   "us-west": "up",
+  "finland": "up",
   "switzerland": "up",
   "singapore": "up",
   "windows-eu": "up",
@@ -25,8 +25,26 @@
   {
    "loc": "finland",
    "kind": "maintenance",
+   "start": "2026-12-15T08:00:00.000Z",
+   "end": null
+  },
+  {
+   "loc": "germany",
+   "kind": "maintenance",
+   "start": "2026-12-16T08:00:00.000Z",
+   "end": null
+  },
+  {
+   "loc": "finland",
+   "kind": "maintenance",
    "start": "2026-12-16T12:00:00.000Z",
    "end": "2026-12-16T17:00:00.000Z"
+  },
+  {
+   "loc": "germany",
+   "kind": "maintenance",
+   "start": "2026-12-17T08:00:00.000Z",
+   "end": null
   }
  ]
 }
