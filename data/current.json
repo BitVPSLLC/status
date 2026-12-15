@@ -1,17 +1,17 @@
 {
  "status": {
   "us-east": "up",
-  "germany": "up",
   "us-west": "up",
+  "germany": "up",
   "finland": "up",
   "switzerland": "up",
-  "windows-eu": "partial",
-  "windows-us": "up",
-  "singapore": "up"
+  "singapore": "up",
+  "windows-eu": "up",
+  "windows-us": "up"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
-  "windows-eu": "2026-12-14T00:06:55.768Z",
+  "windows-eu": "2026-12-15T11:21:22.437Z",
   "windows-us": "2026-12-03T21:55:27.689Z",
   "panel": "2026-12-03T21:55:27.689Z",
   "us-west": "2026-12-03T21:55:27.689Z",
@@ -27,6 +27,12 @@
    "kind": "maintenance",
    "start": "2026-12-15T08:00:00.000Z",
    "end": null
+  },
+  {
+   "loc": "germany",
+   "kind": "maintenance",
+   "start": "2026-12-15T11:00:00.000Z",
+   "end": "2026-12-16T15:00:00.000Z"
   },
   {
    "loc": "germany",
