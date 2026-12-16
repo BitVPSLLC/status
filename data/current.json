@@ -2,12 +2,12 @@
  "status": {
   "us-east": "up",
   "germany": "up",
-  "us-west": "up",
-  "switzerland": "up",
-  "finland": "up",
-  "singapore": "up",
   "windows-eu": "up",
-  "windows-us": "up"
+  "windows-us": "up",
+  "switzerland": "up",
+  "us-west": "up",
+  "finland": "up",
+  "singapore": "down"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
@@ -18,16 +18,10 @@
   "website": "2026-12-03T22:07:35.515Z",
   "germany": "2026-12-03T21:55:27.689Z",
   "finland": "2026-12-03T21:55:27.689Z",
-  "singapore": "2026-12-03T21:55:27.689Z",
+  "singapore": "2026-12-16T22:59:45.862Z",
   "switzerland": "2026-12-08T03:37:54.220Z"
  },
  "notices": [
-  {
-   "loc": "germany",
-   "kind": "maintenance",
-   "start": "2026-12-16T08:00:00.000Z",
-   "end": null
-  },
   {
    "loc": "germany",
    "kind": "maintenance",
