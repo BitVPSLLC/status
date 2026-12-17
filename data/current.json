@@ -3,8 +3,8 @@
   "us-east": "up",
   "germany": "up",
   "us-west": "up",
-  "switzerland": "down",
   "finland": "up",
+  "switzerland": "down",
   "singapore": "up",
   "windows-eu": "up",
   "windows-us": "up"
@@ -25,26 +25,8 @@
   {
    "loc": "germany",
    "kind": "maintenance",
-   "start": "2026-12-17T06:00:00.000Z",
-   "end": "2026-12-17T07:00:00.000Z"
-  },
-  {
-   "loc": "germany",
-   "kind": "maintenance",
-   "start": "2026-12-17T07:00:00.000Z",
-   "end": "2026-12-17T08:00:00.000Z"
-  },
-  {
-   "loc": "germany",
-   "kind": "maintenance",
    "start": "2026-12-17T08:00:00.000Z",
    "end": null
-  },
-  {
-   "loc": "germany",
-   "kind": "maintenance",
-   "start": "2026-12-17T08:00:00.000Z",
-   "end": "2026-12-17T09:00:00.000Z"
   }
  ]
 }
