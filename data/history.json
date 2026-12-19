@@ -119,6 +119,10 @@
   },
   "2026-12-19": {
    "switzerland": {
+    "down": 10,
+    "partial": 0
+   },
+   "singapore": {
     "down": 5,
     "partial": 0
    }
