@@ -42,7 +42,7 @@ jobs:
         run: |
           node src/build.mjs
           if [ "$(cat site/.hash)" != "$(cat data/deployed.hash 2>/dev/null)" ] || [ "${{ github.event_name }}" != "schedule" ]; then
-            cp site/.hash data/deployed.hash
+            cp site/.hash "$RUNNER_TEMP/site.hash"
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
           rm site/.hash
@@ -62,8 +62,30 @@ jobs:
         with:
           path: site
 
+      # Publishing sometimes fails on GitHub's side ("try again later"). One
+      # more try, and a failure does not fail the run: the page is recorded as
+      # published only when it was, so the next check publishes it.
       - uses: actions/deploy-pages@v4
+        id: deploy1
         if: steps.build.outputs.deploy == 'true'
+        continue-on-error: true
+
+      - uses: actions/deploy-pages@v4
+        id: deploy2
+        if: steps.build.outputs.deploy == 'true' && steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+
+      - name: Record what was published
+        if: steps.deploy1.outcome == 'success' || steps.deploy2.outcome == 'success'
+        run: |
+          cp "$RUNNER_TEMP/site.hash" data/deployed.hash
+          git config user.name "BitVPS"
+          git config user.email "6835055+BitVPS@users.noreply.github.com"
+          git add data/deployed.hash
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Published $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull -q --rebase -X theirs && git push -q
+          fi
 
       # GitHub starts scheduled runs hours late on a quiet repository, so each
       # run starts the next one itself about five minutes after it began. The
