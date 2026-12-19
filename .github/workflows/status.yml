@@ -12,6 +12,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: status
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     environment:
       name: github-pages
     steps:
@@ -63,3 +64,16 @@ jobs:
 
       - uses: actions/deploy-pages@v4
         if: steps.build.outputs.deploy == 'true'
+
+      # GitHub starts scheduled runs hours late on a quiet repository, so each
+      # run starts the next one itself about five minutes after it began. The
+      # schedule above stays as the restart if this chain ever stops. Only one
+      # run works at a time and only one waits (the concurrency group), so the
+      # chain cannot multiply.
+      - name: Start the next check in five minutes
+        if: always() && github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 240
+          gh workflow run status.yml --repo "$GITHUB_REPOSITORY" --ref main
