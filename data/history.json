@@ -125,6 +125,10 @@
    "singapore": {
     "down": 30,
     "partial": 0
+   },
+   "windows-eu": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
