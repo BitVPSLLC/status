@@ -3,9 +3,9 @@
   "us-east": "up",
   "germany": "up",
   "us-west": "up",
+  "finland": "up",
   "windows-eu": "up",
   "windows-us": "up",
-  "finland": "up",
   "switzerland": "up",
   "singapore": "up"
  },
@@ -21,12 +21,5 @@
   "singapore": "2026-12-21T13:55:19.091Z",
   "switzerland": "2026-12-19T18:42:12.267Z"
  },
- "notices": [
-  {
-   "loc": "germany",
-   "kind": "maintenance",
-   "start": "2026-12-21T13:30:00.000Z",
-   "end": "2026-12-22T15:00:00.000Z"
-  }
- ]
+ "notices": []
 }
