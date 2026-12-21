@@ -4,10 +4,10 @@
   "germany": "up",
   "us-west": "up",
   "finland": "up",
+  "switzerland": "unknown",
+  "singapore": "up",
   "windows-eu": "up",
-  "windows-us": "up",
-  "switzerland": "up",
-  "singapore": "up"
+  "windows-us": "up"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
@@ -19,7 +19,7 @@
   "germany": "2026-12-03T21:55:27.689Z",
   "finland": "2026-12-03T21:55:27.689Z",
   "singapore": "2026-12-21T22:09:49.850Z",
-  "switzerland": "2026-12-21T21:19:11.972Z"
+  "switzerland": "2026-12-21T23:26:55.158Z"
  },
  "notices": []
 }
