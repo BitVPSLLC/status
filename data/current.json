@@ -2,11 +2,11 @@
  "status": {
   "us-east": "up",
   "germany": "up",
-  "finland": "up",
-  "switzerland": "unknown",
   "us-west": "up",
   "windows-eu": "up",
   "windows-us": "up",
+  "finland": "up",
+  "switzerland": "up",
   "singapore": "up"
  },
  "since": {
@@ -19,7 +19,7 @@
   "germany": "2026-12-03T21:55:27.689Z",
   "finland": "2026-12-03T21:55:27.689Z",
   "singapore": "2026-12-22T02:53:00.949Z",
-  "switzerland": "2026-12-22T04:37:35.099Z"
+  "switzerland": "2026-12-22T04:42:04.969Z"
  },
  "notices": []
 }
