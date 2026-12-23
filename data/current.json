@@ -1,11 +1,11 @@
 {
  "status": {
   "us-east": "up",
-  "us-west": "up",
   "germany": "up",
+  "us-west": "up",
+  "finland": "up",
   "windows-eu": "up",
   "windows-us": "up",
-  "finland": "up",
   "switzerland": "up",
   "singapore": "up"
  },
@@ -21,12 +21,5 @@
   "singapore": "2026-12-23T11:33:00.552Z",
   "switzerland": "2026-12-23T02:50:24.620Z"
  },
- "notices": [
-  {
-   "loc": "finland",
-   "kind": "fault",
-   "start": "2026-12-23T12:03:26.000Z",
-   "end": null
-  }
- ]
+ "notices": []
 }
