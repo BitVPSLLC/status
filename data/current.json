@@ -7,7 +7,7 @@
   "switzerland": "up",
   "windows-eu": "up",
   "windows-us": "up",
-  "singapore": "up"
+  "singapore": "down"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
@@ -18,7 +18,7 @@
   "website": "2026-12-03T22:07:35.515Z",
   "germany": "2026-12-03T21:55:27.689Z",
   "finland": "2026-12-03T21:55:27.689Z",
-  "singapore": "2026-12-23T08:02:22.705Z",
+  "singapore": "2026-12-23T08:25:22.581Z",
   "switzerland": "2026-12-23T02:50:24.620Z"
  },
  "notices": []
