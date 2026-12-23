@@ -139,6 +139,10 @@
    "singapore": {
     "down": 15,
     "partial": 0
+   },
+   "windows-us": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
