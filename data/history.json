@@ -148,6 +148,10 @@
    "singapore": {
     "down": 50,
     "partial": 0
+   },
+   "windows-us": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
