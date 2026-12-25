@@ -156,10 +156,10 @@
   "2026-12-25": {
    "windows-us": {
     "down": 5,
-    "partial": 70
+    "partial": 75
    },
    "singapore": {
-    "down": 5,
+    "down": 10,
     "partial": 0
    }
   }

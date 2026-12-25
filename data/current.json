@@ -1,24 +1,24 @@
 {
  "status": {
-  "germany": "up",
   "us-east": "up",
-  "us-west": "up",
+  "germany": "up",
   "windows-eu": "up",
-  "windows-us": "down",
+  "windows-us": "partial",
+  "us-west": "up",
   "finland": "up",
   "switzerland": "up",
-  "singapore": "up"
+  "singapore": "down"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
   "windows-eu": "2026-12-21T07:26:25.735Z",
-  "windows-us": "2026-12-25T01:14:43.567Z",
+  "windows-us": "2026-12-25T01:19:42.052Z",
   "panel": "2026-12-03T21:55:27.689Z",
   "us-west": "2026-12-03T21:55:27.689Z",
   "website": "2026-12-03T22:07:35.515Z",
   "germany": "2026-12-03T21:55:27.689Z",
   "finland": "2026-12-03T21:55:27.689Z",
-  "singapore": "2026-12-25T00:11:10.587Z",
+  "singapore": "2026-12-25T01:19:42.052Z",
   "switzerland": "2026-12-23T02:50:24.620Z"
  },
  "notices": [
