@@ -153,6 +153,15 @@
     "partial": 125
    }
   },
-  "2026-12-25": {}
+  "2026-12-25": {
+   "windows-us": {
+    "down": 0,
+    "partial": 5
+   },
+   "singapore": {
+    "down": 5,
+    "partial": 0
+   }
+  }
  }
 }
