@@ -5,8 +5,8 @@
   "us-west": "up",
   "windows-eu": "up",
   "windows-us": "up",
-  "switzerland": "up",
   "finland": "up",
+  "switzerland": "up",
   "singapore": "up"
  },
  "since": {
@@ -22,12 +22,6 @@
   "switzerland": "2026-12-23T02:50:24.620Z"
  },
  "notices": [
-  {
-   "loc": "germany",
-   "kind": "fault",
-   "start": "2026-12-26T02:16:29.000Z",
-   "end": null
-  },
   {
    "loc": "finland",
    "kind": "maintenance",
