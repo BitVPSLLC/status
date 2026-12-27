@@ -3,11 +3,11 @@
   "us-east": "up",
   "germany": "up",
   "us-west": "up",
-  "windows-eu": "up",
-  "windows-us": "up",
   "switzerland": "up",
   "finland": "up",
-  "singapore": "up"
+  "singapore": "up",
+  "windows-eu": "up",
+  "windows-us": "up"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
@@ -21,5 +21,12 @@
   "singapore": "2026-12-27T11:36:57.117Z",
   "switzerland": "2026-12-27T11:09:25.189Z"
  },
- "notices": []
+ "notices": [
+  {
+   "loc": "finland",
+   "kind": "maintenance",
+   "start": "2026-12-29T12:00:00.000Z",
+   "end": null
+  }
+ ]
 }
