@@ -184,6 +184,10 @@
    "windows-us": {
     "down": 0,
     "partial": 5
+   },
+   "windows-eu": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
