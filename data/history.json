@@ -180,6 +180,10 @@
    "singapore": {
     "down": 20,
     "partial": 0
+   },
+   "windows-us": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
