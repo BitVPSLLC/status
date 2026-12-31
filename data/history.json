@@ -219,6 +219,10 @@
    "germany": {
     "down": 0,
     "partial": 10
+   },
+   "windows-us": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
