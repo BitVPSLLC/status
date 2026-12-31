@@ -215,6 +215,10 @@
    "finland": {
     "down": 5,
     "partial": 0
+   },
+   "germany": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
