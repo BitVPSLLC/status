@@ -3,15 +3,15 @@
   "us-east": "up",
   "germany": "up",
   "us-west": "up",
-  "finland": "up",
   "switzerland": "up",
-  "windows-eu": "partial",
+  "finland": "up",
+  "windows-eu": "up",
   "windows-us": "up",
   "singapore": "up"
  },
  "since": {
   "us-east": "2026-12-31T06:41:14.853Z",
-  "windows-eu": "2026-12-31T10:15:39.303Z",
+  "windows-eu": "2026-12-31T10:33:37.275Z",
   "windows-us": "2026-12-28T10:49:45.619Z",
   "panel": "2026-12-03T21:55:27.689Z",
   "us-west": "2026-12-03T21:55:27.689Z",
