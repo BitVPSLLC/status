@@ -2,16 +2,16 @@
  "status": {
   "us-east": "up",
   "germany": "up",
-  "us-west": "up",
-  "windows-eu": "partial",
-  "windows-us": "up",
   "finland": "up",
+  "us-west": "up",
   "switzerland": "up",
+  "windows-eu": "up",
+  "windows-us": "up",
   "singapore": "up"
  },
  "since": {
   "us-east": "2026-12-03T21:55:27.689Z",
-  "windows-eu": "2026-12-31T03:57:15.979Z",
+  "windows-eu": "2026-12-31T04:01:50.189Z",
   "windows-us": "2026-12-28T10:49:45.619Z",
   "panel": "2026-12-03T21:55:27.689Z",
   "us-west": "2026-12-03T21:55:27.689Z",
