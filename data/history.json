@@ -202,10 +202,10 @@
   "2026-12-31": {
    "windows-eu": {
     "down": 0,
-    "partial": 55
+    "partial": 60
    },
    "singapore": {
-    "down": 10,
+    "down": 15,
     "partial": 0
    },
    "us-east": {
