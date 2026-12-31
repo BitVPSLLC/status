@@ -205,7 +205,7 @@
     "partial": 235
    },
    "singapore": {
-    "down": 65,
+    "down": 70,
     "partial": 0
    },
    "us-east": {
@@ -222,7 +222,7 @@
    },
    "windows-us": {
     "down": 0,
-    "partial": 200
+    "partial": 205
    }
   }
  }
