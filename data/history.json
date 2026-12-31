@@ -207,6 +207,10 @@
    "singapore": {
     "down": 10,
     "partial": 0
+   },
+   "us-east": {
+    "down": 5,
+    "partial": 0
    }
   }
  }
