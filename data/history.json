@@ -211,6 +211,10 @@
    "us-east": {
     "down": 5,
     "partial": 0
+   },
+   "finland": {
+    "down": 5,
+    "partial": 0
    }
   }
  }
