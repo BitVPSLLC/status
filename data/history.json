@@ -232,6 +232,10 @@
    "singapore": {
     "down": 20,
     "partial": 0
+   },
+   "windows-eu": {
+    "down": 0,
+    "partial": 5
    }
   }
  }
