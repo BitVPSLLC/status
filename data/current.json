@@ -1,12 +1,12 @@
 {
  "status": {
+  "germany": "up",
   "us-east": "up",
   "us-west": "up",
-  "windows-eu": "up",
-  "windows-us": "up",
-  "germany": "up",
   "switzerland": "up",
   "finland": "up",
+  "windows-eu": "up",
+  "windows-us": "up",
   "singapore": "up"
  },
  "since": {
