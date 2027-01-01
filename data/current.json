@@ -3,7 +3,7 @@
   "us-east": "up",
   "germany": "up",
   "us-west": "up",
-  "switzerland": "up",
+  "switzerland": "unknown",
   "finland": "up",
   "windows-eu": "up",
   "windows-us": "up",
@@ -19,7 +19,7 @@
   "germany": "2026-12-31T08:35:31.649Z",
   "finland": "2026-12-31T06:59:27.847Z",
   "singapore": "2027-01-01T15:08:01.325Z",
-  "switzerland": "2026-12-31T16:41:18.586Z"
+  "switzerland": "2027-01-01T19:58:14.248Z"
  },
  "notices": []
 }
