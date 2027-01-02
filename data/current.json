@@ -1,10 +1,10 @@
 {
  "status": {
-  "us-east": "up",
   "germany": "up",
+  "us-east": "up",
   "us-west": "up",
   "windows-eu": "up",
-  "windows-us": "partial",
+  "windows-us": "up",
   "finland": "up",
   "switzerland": "up",
   "singapore": "up"
@@ -12,7 +12,7 @@
  "since": {
   "us-east": "2026-12-31T06:41:14.853Z",
   "windows-eu": "2027-01-01T16:55:24.847Z",
-  "windows-us": "2027-01-02T10:02:15.156Z",
+  "windows-us": "2027-01-02T10:06:45.481Z",
   "panel": "2026-12-03T21:55:27.689Z",
   "us-west": "2026-12-03T21:55:27.689Z",
   "website": "2026-12-03T22:07:35.515Z",
